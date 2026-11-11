@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusecue"
+version = "0.1.0"
+description = "FuseCue: eye, mouth and head-pose cue fusion for driver drowsiness detection (CMSC 190 pilot pipeline)"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "Proprietary - research use (see README)" }
+authors = [{ name = "FuseCue CMSC 190 SP, UP Los Banos" }]
+dependencies = [
+    "numpy>=1.26,<3",
+    "opencv-python>=4.9",
+    "mediapipe>=0.10.14",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "PyYAML>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+parquet = ["pyarrow>=15"]
+
+[project.scripts]
+fusecue = "fusecue.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+    "mediapipe_model: requires the downloaded face_landmarker.task model (skipped if absent)",
+]

@@ -1,0 +1,17 @@
+{
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.44-fc-v378-x86_64-with-glibc2.39",
+  "executable_in_venv": true,
+  "packages": {
+    "numpy": "2.5.3",
+    "opencv-python": "5.0.0",
+    "mediapipe": "0.10.32",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "tqdm": null,
+    "pytest": "9.1.1",
+    "pyarrow": null
+  }
+}

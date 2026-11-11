@@ -1,0 +1,19 @@
+# FuseCue pilot dependencies (target: Python 3.11).
+# Ranges, not pins: after installing, run
+#     python scripts/freeze_env.py
+# to write requirements-lock.txt with the exact resolved versions for
+# reproducibility (commit that lock file).
+#
+# Intentionally NOT included in the pilot: torch, tensorflow, xgboost,
+# streamlit, gradio, scikit-learn (splitting is implemented with NumPy).
+numpy>=1.26,<3
+opencv-python>=4.9
+mediapipe>=0.10.14
+pandas>=2.1
+matplotlib>=3.8
+PyYAML>=6.0
+tqdm>=4.66
+pytest>=8.0
+
+# Optional: enables Parquet export of long-format landmark tables.
+# pyarrow>=15

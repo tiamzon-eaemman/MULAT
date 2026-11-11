@@ -1,0 +1,41 @@
+# UTA Real-Life Drowsiness Dataset (UTA-RLDD) - PRIMARY dataset.
+#
+# STATUS: adapter patterns are based on the publicly described distribution
+# (fold-named archives, one folder per participant, videos named by label
+# 0 / 5 / 10). They MUST be confirmed against your actual copy before a real
+# run - use `fusecue inventory --dataset uta_rldd` and
+# `fusecue manifest --dataset uta_rldd --dry-run` to check matches.
+
+dataset:
+  name: uta_rldd
+  short: rldd
+  root: uta_rldd                 # relative to paths.data_root
+  adapter: uta_rldd
+
+  # Regex applied to the POSIX-style path relative to `root`.
+  # Named groups become manifest fields.
+  path_pattern: '(?i)fold(?P<fold_id>[1-5])[^/]*/(?:.*/)?(?P<subject_id>\d{1,3})/(?P<original_label>0|5|10)\.(?:mov|mp4|m4v|avi|mkv)$'
+  subject_id_template: "{subject_id:0>2}"
+  video_id_template: "rldd_s{subject_id:0>2}_l{original_label}"
+
+  # Original UTA-RLDD classes: 0 = alert, 5 = low vigilant, 10 = drowsy.
+  # TO CONFIRM (thesis Sec. III): how the binary alert-vs-drowsy task treats
+  # the low-vigilant class (exclude / merge). Nothing is dropped or merged
+  # here; `binary_label_map` is applied only when explicitly requested later.
+  label_map:
+    "0": alert
+    "5": low_vigilant
+    "10": drowsy
+  binary_label_map: null         # e.g. {alert: 0, drowsy: 1} once confirmed
+
+  # Participants recorded themselves; no standardised camera position is
+  # published per video, so it is left empty rather than invented.
+  default_camera_position: null
+  allowed_camera_positions: null
+
+  annotation_source: video_level_label
+
+split:
+  policy: kfold_rotation
+  fold_source: official          # read fold_id from the folder name
+  allow_provisional_folds: false # never silently replace official folds

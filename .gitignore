@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------------------
+# FuseCue .gitignore
+# Principle: code, configs and docs are versioned; data, models, generated
+# results, environments and secrets are NEVER versioned.
+# Directory skeletons are kept with .gitkeep / README.md placeholders.
+# ---------------------------------------------------------------------------
+
+# --- Python environments & caches -------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Secrets ------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# --- Datasets (raw videos, archives, restricted files) -----------------------
+data/raw/**
+!data/raw/README.md
+!data/raw/*/
+!data/raw/*/.gitkeep
+
+# Generated data products (manifests may contain participant/subject IDs and
+# local paths, so they stay local by default; see docs/dataset_setup.md).
+data/manifests/**
+!data/manifests/.gitkeep
+data/splits/**
+!data/splits/.gitkeep
+data/augmented/**
+!data/augmented/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+!data/processed/landmarks/
+!data/processed/landmarks/.gitkeep
+
+# Video / archive / array formats anywhere in the repo
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+*.m4v
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.npz
+*.npy
+*.parquet
+*.h5
+*.hdf5
+
+# --- Model assets (downloaded; never committed) ------------------------------
+models/**
+!models/README.md
+!models/mediapipe/
+!models/mediapipe/.gitkeep
+*.task
+*.tflite
+
+# --- Generated results ---------------------------------------------------------
+results/**
+!results/README.md
+!results/pilot/
+!results/pilot/.gitkeep
+
+# --- OS / editor ----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+# Keep shared VS Code settings only if explicitly added later
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

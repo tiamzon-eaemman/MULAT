@@ -1,0 +1,40 @@
+# NTHU-DDD - AUXILIARY dataset (eye / head / mouth / drowsiness annotations),
+# subject to availability.
+#
+# STATUS: patterns follow the commonly described training-set layout
+#   Training Dataset/<SSS>/<scenario>/<behaviour>.avi
+#   with per-frame annotation text files <SSS>_<scenario>_<behaviour>_<cue>.txt
+# The evaluation-set layout differs and is not assumed here.
+# MUST be confirmed against your copy.
+
+dataset:
+  name: nthu_ddd
+  short: nthu
+  root: nthu_ddd
+  adapter: nthu_ddd
+  path_pattern: '(?i)(?P<partition>training|evaluation)[^/]*/(?:[^/]+/)*?(?P<subject_id>\d{3})/(?P<scenario>[a-z_]+)/(?P<original_label>[A-Za-z]+)\.(?:avi|mp4|mov)$'
+  subject_id_template: "{subject_id}"
+  video_id_template: "nthu_{subject_id}_{scenario}_{original_label}"
+  # Video-level names are behaviour scenarios, not drowsiness labels; the
+  # drowsiness / eye / head / mouth labels are per-frame annotation files.
+  label_map:
+    nonsleepycombination: nonsleepy_combination
+    sleepycombination: sleepy_combination
+    slowblinkwithnodding: slow_blink_with_nodding
+    yawning: yawning
+  label_case_insensitive: true
+  default_camera_position: null
+  allowed_camera_positions: null
+  # Sidecar annotation files searched next to the video (format fields from
+  # the path regex). Found files are recorded, not yet parsed.
+  annotation_globs:
+    - "{subject_id}_{scenario}_{original_label}_*.txt"
+  annotation_source: frame_level_txt
+
+split:
+  # PROVISIONAL: keep the dataset's own training/evaluation partition and
+  # carve a subject-wise validation set from training subjects.
+  policy: official_partition
+  partition_field: partition
+  partition_map: {training: train, evaluation: test}
+  val_fraction_of_train_subjects: 0.2

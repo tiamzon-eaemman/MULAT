@@ -1,0 +1,26 @@
+# SYNTHETIC FIXTURE dataset - generated cartoon faces, NOT real participants.
+# Used only to verify that the pipeline runs end-to-end before real data is
+# available. Never report its numbers as research results.
+# Layout mimics the UTA-RLDD folder convention so the same fold logic runs.
+
+dataset:
+  name: synthetic_fixture
+  short: synth
+  root: synthetic_fixture
+  adapter: generic
+  is_synthetic: true
+  path_pattern: '(?i)fold(?P<fold_id>[1-5])/(?P<subject_id>SYN\d{2})/(?P<original_label>0|5|10)\.(?:mp4|avi)$'
+  subject_id_template: "{subject_id}"
+  video_id_template: "synth_{subject_id}_l{original_label}"
+  label_map:
+    "0": alert
+    "5": low_vigilant
+    "10": drowsy
+  default_camera_position: synthetic
+  allowed_camera_positions: ["synthetic"]
+  annotation_source: synthetic_ground_truth
+
+split:
+  policy: kfold_rotation
+  fold_source: official
+  allow_provisional_folds: false

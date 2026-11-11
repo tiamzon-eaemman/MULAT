@@ -1,0 +1,78 @@
+# =============================================================================
+# FuseCue default configuration (pilot: data collection -> landmark extraction)
+#
+# Change behaviour by editing YAML or by overriding on the command line:
+#     fusecue extract --dataset uta_rldd --set extraction.num_faces=1
+# Relative paths are resolved against the repository root.
+# Values marked PROVISIONAL are starting points from the thesis proposal,
+# not validated settings.
+# =============================================================================
+
+project:
+  name: FuseCue
+  seed: 190                     # global seed; per-item seeds are derived from it
+
+paths:
+  data_root: data/raw           # env override: FUSECUE_DATA_ROOT
+  manifests_dir: data/manifests
+  splits_dir: data/splits
+  augmented_dir: data/augmented
+  landmarks_dir: data/processed/landmarks
+  results_dir: results/pilot
+  model_path: models/mediapipe/face_landmarker.task   # env: FUSECUE_FACE_LANDMARKER_MODEL
+
+video:
+  supported_extensions: [".mp4", ".avi", ".mov", ".mkv", ".m4v", ".wmv"]
+  probe_on_manifest: true       # open each video with OpenCV to read fps/size/frames
+
+splitting:
+  n_folds: 5                    # UTA-RLDD five-fold protocol
+  # Round k: test = fold k, validation = fold (k mod 5) + 1, train = remaining 3.
+
+augmentation:
+  # Enforced in code as well: augmentation of any split other than "train"
+  # raises an error. This list cannot be used to enable val/test augmentation.
+  eligible_splits: ["train"]
+  families: ["occlusion", "low_light"]
+  copies_per_family: 1
+  anchor_run: original          # landmark run used to locate eyes/mouth for occlusion
+  occlusion:                    # PROVISIONAL starting ranges (thesis)
+    targets: ["left_eye", "right_eye", "mouth"]   # subject's left/right (MediaPipe convention)
+    area_fraction_range: [0.10, 0.30]   # patch area / face bounding-box area
+    interval_seconds_range: [1.0, 3.0]  # length of the consecutive occluded span
+    fill_bgr: [0, 0, 0]                 # opaque patch colour
+    anchor_smoothing_alpha: 0.6         # EMA on the patch centre (temporal consistency)
+    max_anchor_gap_frames: 15           # carry last box over short detection gaps
+  low_light:                    # PROVISIONAL starting ranges (thesis)
+    brightness_factor_range: [0.30, 0.70]  # output mean luminance / original mean
+    contrast_factor_range: [0.50, 0.80]    # output relative contrast / original
+  output:
+    fourcc: mp4v
+    extension: .mp4
+
+# Stress-test transforms are NEVER applied during training/validation.
+# Motion blur is reserved for a later unseen-condition evaluation.
+stress_test:
+  motion_blur:
+    enabled: false
+
+extraction:
+  backend: mediapipe            # mediapipe | synthetic_fixture (tests/demo only)
+  num_faces: 2                  # detect up to 2 so multi-face frames are visible
+  target_face_policy: largest   # keep the largest face as the driver
+  min_face_detection_confidence: 0.5   # MediaPipe defaults
+  min_face_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+  output_face_blendshapes: false
+  output_facial_transformation_matrixes: true   # needed later for head pose
+  timestamp_source: auto        # auto | container | fps
+  max_consecutive_read_failures: 5
+  store_dtype: float32
+
+visualization:
+  sample_every_n_frames: 30
+  max_images_per_video: 10
+  modes: ["full", "eyes", "mouth", "headpose", "failures"]
+
+reporting:
+  example_frames: 3             # frames whose coordinates are printed as examples

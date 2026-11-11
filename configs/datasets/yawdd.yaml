@@ -1,0 +1,36 @@
+# YawDD - AUXILIARY dataset (yawning behaviour, camera placement).
+#
+# STATUS: patterns follow the commonly described layout
+#   Mirror/<Gender>_mirror/<N>-<Gender><Glasses...>-<Normal|Talking|Yawning>.avi
+#   Dash/<Gender>/<N>-<Gender><Glasses...>.avi
+# MUST be confirmed against your copy.
+#
+# Subject identity: the subject key is <gender><number> WITHOUT the camera
+# position. If Mirror and Dash numbering refer to different people this only
+# makes grouping more conservative; it can never cause identity leakage.
+# TO CONFIRM with the YawDD documentation.
+
+dataset:
+  name: yawdd
+  short: yawdd
+  root: yawdd
+  adapter: yawdd
+  path_pattern: '(?i)(?P<camera_position>mirror|dash)[^/]*/(?:[^/]+/)*(?P<num>\d+)-(?P<gender>female|male)(?P<variant>[A-Za-z]*)(?:-(?P<original_label>normal|talking|yawning))?\.(?:avi|mp4|mov)$'
+  subject_id_template: "{gender}{num:0>2}"
+  video_id_template: "yawdd_{camera_position}_{gender}{num:0>2}_{variant}_{original_label}"
+  label_map:
+    normal: normal
+    talking: talking
+    yawning: yawning
+    unlabeled: mixed_behaviour     # Dash videos contain several behaviours
+  missing_label_value: unlabeled
+  default_camera_position: null
+  allowed_camera_positions: ["mirror", "dash"]
+  annotation_source: filename_label
+
+split:
+  # PROVISIONAL policy, documented in docs/methodology.md. UTA-RLDD's fold
+  # design is deliberately NOT reused. Subjects are grouped; ratios are by
+  # subject count.
+  policy: subject_holdout
+  ratios: {train: 0.6, val: 0.2, test: 0.2}
