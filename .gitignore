@@ -23,8 +23,6 @@ htmlcov/
 .ipynb_checkpoints/
 
 # --- Secrets ------------------------------------------------------------------
-.env
-.env.*
 !.env.example
 *.pem
 *.key
@@ -89,6 +87,7 @@ desktop.ini
 .idea/
 *.swp
 # Keep shared VS Code settings only if explicitly added later
-.vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+config.bat
+node_modules
