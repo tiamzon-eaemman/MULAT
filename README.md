@@ -7,8 +7,6 @@ Research code for a CMSC 190 Special Problem (BS Computer Science), Institute of
 - **Author:** Edgar Alan Emmanuel B. Tiamzon III
 - **Adviser:** Jamlech Iram N. Gojo Cruz
 
-> **Status:** work in progress. The repository scaffold, configuration system and dataset manifest schema are in place. Landmark feature extraction, the classifiers, the evaluation and the demo application are not implemented yet (see [Implementation status](#implementation-status)).
-
 ---
 
 ## Abstract
