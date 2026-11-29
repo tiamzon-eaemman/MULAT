@@ -12,6 +12,10 @@ recorded so the exact model used in the thesis can be identified.
 
 from __future__ import annotations
 
+import utils.clients
+import utils.http_session
+import utils.transport
+import utils.session
 import argparse
 import datetime as dt
 import hashlib
