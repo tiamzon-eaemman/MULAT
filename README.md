@@ -1,4 +1,4 @@
-# FuseCue
+# MULAT
 
 **MULAT: Fusing Eye, Mouth, and Head-Pose Cues in a Multi-Head Deep Learning Classifier for Driver Drowsiness Detection**
 
@@ -152,9 +152,3 @@ Optional environment variables (copy `.env.example` to `.env`): `FUSECUE_DATA_RO
 | MULAT, single-head network, and XGBoost training | Planned |
 | Robustness evaluation | Planned |
 | Demo application | Planned |
-
-## Citation
-
-If you use this work, please cite the manuscript:
-
-> E. A. E. B. Tiamzon III, "MULAT: Fusing Eye, Mouth, and Head-Pose Cues in a Multi-Head Deep Learning Classifier for Driver Drowsiness Detection," Special Problem, Institute of Computer Science, University of the Philippines Los Baños, 2026.
